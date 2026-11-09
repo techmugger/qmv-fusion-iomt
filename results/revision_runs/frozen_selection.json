@@ -1,0 +1,46 @@
+{
+  "rule": "rank by mean VALIDATION macro-F1 across seeds (accuracy as tie-break); keep best 2; test set not used",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "targets": {
+    "Binary": {
+      "selected": [
+        "LightGBM",
+        "LightGBM_balanced"
+      ],
+      "dropped": [
+        "XGBoost",
+        "RandomForest",
+        "CatBoost"
+      ],
+      "failed_runs": []
+    },
+    "Category": {
+      "selected": [
+        "XGBoost",
+        "RandomForest"
+      ],
+      "dropped": [
+        "LightGBM",
+        "CatBoost",
+        "LightGBM_balanced"
+      ],
+      "failed_runs": []
+    },
+    "AttackType": {
+      "selected": [
+        "RandomForest",
+        "XGBoost"
+      ],
+      "dropped": [
+        "LightGBM",
+        "LightGBM_balanced",
+        "CatBoost"
+      ],
+      "failed_runs": []
+    }
+  }
+}

@@ -1,0 +1,5 @@
+target,subset,n,acc,bal_acc,macro_f1
+Category,near-dup in train,7176,0.9992,0.7499,0.6666
+Category,no near-dup in train,1596525,0.998,0.9546,0.9335
+AttackType,near-dup in train,7176,0.9377,0.8291,0.829
+AttackType,no near-dup in train,1596525,0.9976,0.9277,0.9296

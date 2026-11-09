@@ -1,0 +1,6 @@
+model,benign_share_in_training,train_rows,benign_false_alarm_rate,benign_flagged,attack_detection_rate,attacks_missed
+"M1: 6-class model (hybrid resampling), collapsed",0.1824,898209,0.01906559948945675,717,0.999435538352104,884
+"M2: Binary model, same resampled rows as M1",0.1824,898209,0.025819661233281038,971,0.9995364262936963,726
+"M3: Binary model, manuscript Binary resampling",0.4503,363822,2.6590794267024755e-05,1,0.9985371248469121,2291
+"M4: Binary model, no resampling",0.0269,6082355,0.030845321349748718,1160,0.9992484486882652,1177
+M5: M3 at threshold 0.0427 (benign false-alarm budget of M1),0.4503,363822,0.01906559948945675,717,0.9991833184981234,1279

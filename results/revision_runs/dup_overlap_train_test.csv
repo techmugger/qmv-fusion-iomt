@@ -1,0 +1,14 @@
+metric,raw (no cleaning),after baseline cleaning (feature+label dedup inside each partition)
+train_rows,7160831.0,7155712.0
+test_rows,1605766.0,1603701.0
+distinct_vectors_in_both,195.0,195.0
+test_rows_whose_vector_is_in_train,357.0,195.0
+test_rows_in_train_pct,0.022,0.012
+train_rows_whose_vector_is_in_test,361.0,195.0
+train_rows_in_test_pct,0.005,0.003
+overlapping_test_rows_with_SAME_label_in_train,357.0,195.0
+overlapping_test_rows_with_CONFLICTING_label_only,0.0,0.0
+train_vectors_with_conflicting_labels,0.0,0.0
+train_rows_affected,0.0,0.0
+test_vectors_with_conflicting_labels,0.0,0.0
+test_rows_affected,0.0,0.0

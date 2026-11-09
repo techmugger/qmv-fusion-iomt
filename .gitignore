@@ -1,0 +1,16 @@
+# data: never commit the raw CICIoMT2024 files or caches (download them from the original source, see README)
+data/
+*.pcap
+*.pcap.csv
+raw_cache.pkl
+*.pkl
+*.npy
+revision_runs_pending/
+# python / jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.venv/
+# office temp files
+~$*
+.DS_Store

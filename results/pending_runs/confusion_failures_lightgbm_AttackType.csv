@@ -1,0 +1,7 @@
+model,target,true_class,support,recall,top_destinations
+lightgbm,AttackType,ARP_Spoofing,1744,0.7821,Benign: 185; Recon-Port_Scan: 128; Recon-VulScan: 54
+lightgbm,AttackType,MQTT-Malformed_Data,1747,0.9113,Benign: 107; ARP_Spoofing: 34; Recon-OS_Scan: 11
+lightgbm,AttackType,Recon-OS_Scan,3495,0.7639,Recon-Port_Scan: 536; Benign: 167; Recon-Ping_Sweep: 67
+lightgbm,AttackType,Recon-Ping_Sweep,186,0.8548,Benign: 14; ARP_Spoofing: 10; Recon-Port_Scan: 2
+lightgbm,AttackType,Recon-VulScan,1011,0.6142,Benign: 243; Recon-OS_Scan: 65; Recon-Port_Scan: 50
+lightgbm,AttackType,TCP_IP-DoS-UDP,137553,0.0248,"TCP_IP-DoS-ICMP: 134,108; TCP_IP-DDoS-UDP: 38; ARP_Spoofing: 1"

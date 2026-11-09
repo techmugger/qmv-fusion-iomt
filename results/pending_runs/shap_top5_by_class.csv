@@ -1,0 +1,7 @@
+predicted_class,n,top5
+Benign,1097,IAT (2.637); rst_count (1.819); Number (0.600); Rate (0.584); psh_flag_number (0.273)
+DDoS,1001,IAT (4.740); Number (1.162); Rate (0.948); Magnitue (0.292); Srate (0.228)
+DoS,999,IAT (5.613); Magnitue (0.848); Number (0.516); Tot size (0.356); Header_Length (0.252)
+MQTT,995,ack_count (3.790); IAT (1.361); fin_flag_number (0.764); HTTPS (0.567); Min (0.450)
+Recon,1074,fin_count (2.849); IAT (1.634); rst_flag_number (0.629); ack_count (0.404); syn_flag_number (0.387)
+Spoofing,834,Header_Length (2.396); IAT (1.103); Rate (0.291); Tot size (0.263); rst_count (0.251)

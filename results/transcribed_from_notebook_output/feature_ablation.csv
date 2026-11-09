@@ -1,0 +1,9 @@
+target,features,acc,bal_acc,macro_f1
+Category,all 45,0.99797,0.9563,0.9345
+Category,drop IAT,0.71583,0.8363,0.7935
+Category,"drop IAT, Number, Rate",0.7163,0.8338,0.7901
+Category,"drop IAT, Number, Rate, Srate, Drate, Duration",0.74687,0.8038,0.7587
+AttackType,all 45,0.99734,0.9276,0.9279
+AttackType,drop IAT,0.72462,0.7706,0.7544
+AttackType,"drop IAT, Number, Rate",0.72442,0.7693,0.7531
+AttackType,"drop IAT, Number, Rate, Srate, Drate, Duration",0.79786,0.716,0.7065

@@ -1,0 +1,7 @@
+arm,acc,bal_acc,macro_f1,mcc,best_epoch,seconds,seed,view,target,n_fit_resampled,n_test
+std (rerun cfg),0.618,0.793,0.7235,0.3393,38,447.8,42,flow,Category,898209,1603701
+quantile_normal (rerun cfg),0.9946,0.9493,0.8812,0.9889,6,170.7,42,flow,Category,898209,1603701
+std + log(IAT),0.6015,0.7867,0.6959,0.3081,9,200.3,42,flow,Category,898209,1603701
+std + log(all 21),0.6853,0.8278,0.761,0.4473,34,445.9,42,flow,Category,898209,1603701
+std (base-paper cfg),0.6224,0.7889,0.7143,0.3368,29,2380.6,42,flow,Category,898209,1603701
+quantile_normal (base-paper cfg),0.9963,0.9651,0.9101,0.9925,25,2182.1,42,flow,Category,898209,1603701

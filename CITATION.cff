@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper (details to be completed after acceptance)."
+title: "QMV-Fusion: Quantile-Normalised Multi-View Learning for Leakage-Aware Intrusion Detection in the Internet of Medical Things"
+authors:
+  - family-names: "<FAMILY NAME>"
+    given-names: "<GIVEN NAME>"
+date-released: "2026-11-09"
+repository-code: "https://github.com/<USER>/<REPO>"
+license: MIT

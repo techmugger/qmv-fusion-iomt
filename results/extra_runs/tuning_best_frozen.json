@@ -1,0 +1,50 @@
+{
+  "CatBoost|AttackType": {
+    "trial": 0,
+    "config": {
+      "depth": 8,
+      "learning_rate": 0.15,
+      "l2_leaf_reg": 3,
+      "random_strength": 1
+    },
+    "val_macro_f1": 0.9370627341920564,
+    "default_val_macro_f1": 0.9370627341920564
+  },
+  "CatBoost|Category": {
+    "trial": 0,
+    "config": {
+      "depth": 8,
+      "learning_rate": 0.15,
+      "l2_leaf_reg": 3,
+      "random_strength": 1
+    },
+    "val_macro_f1": 0.9681161662840015,
+    "default_val_macro_f1": 0.9681161662840015
+  },
+  "LightGBM|AttackType": {
+    "trial": 9,
+    "config": {
+      "num_leaves": 31,
+      "learning_rate": 0.1,
+      "min_child_samples": 100,
+      "reg_lambda": 1.0,
+      "colsample_bytree": 0.8,
+      "subsample": 1.0
+    },
+    "val_macro_f1": 0.9534302157502562,
+    "default_val_macro_f1": 0.9485490899247104
+  },
+  "LightGBM|Category": {
+    "trial": 3,
+    "config": {
+      "num_leaves": 63,
+      "learning_rate": 0.05,
+      "min_child_samples": 100,
+      "reg_lambda": 10.0,
+      "colsample_bytree": 0.6,
+      "subsample": 1.0
+    },
+    "val_macro_f1": 0.971370071886706,
+    "default_val_macro_f1": 0.9686970159449771
+  }
+}

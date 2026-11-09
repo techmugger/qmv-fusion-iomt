@@ -1,0 +1,9 @@
+definition,meaning,partition,rows,removed,removed_pct
+D1,45 features only,train,7160831,5119,0.071
+D1,45 features only,test,1605766,2065,0.129
+D2,45 features + attack label,train,7160831,5119,0.071
+D2,45 features + attack label,test,1605766,2065,0.129
+D3,45 features + source file,train,7160831,5119,0.071
+D3,45 features + source file,test,1605766,2065,0.129
+D4,features rounded to 2 dp + attack label,train,7160831,2912253,40.669
+D4,features rounded to 2 dp + attack label,test,1605766,751884,46.824

@@ -1,0 +1,41 @@
+{
+  "python": "3.12.11",
+  "platform": "Linux-5.15.0-151-generic-x86_64-with-glibc2.35",
+  "cpu": "Intel(R) Xeon(R) Platinum 8480C",
+  "cpu_count": 224,
+  "ram_gb": 2164.2,
+  "gpu": "NVIDIA H200, 143771 MiB, 570.158.01 | NVIDIA H200, 143771 MiB, 570.158.01 | NVIDIA H200, 143771 MiB, 570.158.01 | NVIDIA H200, 143771 MiB, 570.158.01 | NVIDIA H200, 143771 MiB, 570.158.01 | NVIDIA H200, 143771 MiB, 570.158.01 | NVIDIA H200, 143771 MiB, 570.158.01",
+  "cuda": "12.4",
+  "device_used": "cuda",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0",
+    "xgboost": "1.7.6",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "torch": "2.6.0+cu124",
+    "pytorch-tabnet": "4.1.0",
+    "imbalanced-learn": "0.14.2"
+  },
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "8",
+    "OMP_NUM_THREADS": "8",
+    "MKL_NUM_THREADS": "8"
+  },
+  "n_jobs": 8,
+  "shared_node_loadavg_at_start": [
+    19.10546875,
+    23.6904296875,
+    17.61962890625
+  ],
+  "views_placeholder": false,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "val_frac": 0.15,
+  "under_cap": 200000,
+  "over_target": 50000
+}

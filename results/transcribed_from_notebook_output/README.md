@@ -1,0 +1,1 @@
+These CSVs were transcribed by hand from the printed output of the executed notebooks (and from output pasted into the chat) because the original CSV files stayed on the DGX. `near_duplicate_overlap.csv` and `feature_ablation.csv` come from cells A and B in `notebooks/snippets/`. Replace them with the originals from `revision_runs_pending/` when you have DGX access.

@@ -1,0 +1,12 @@
+model,size_mb
+XGBoost,10.441485
+RandomForest,204.743049
+CatBoost,4.356912
+LightGBM,3.190362
+LightGBM_balanced,3.230503
+fusion component: Category_s42_packet.zip,0.106008
+fusion component: Category_s42_flow.zip,0.104528
+fusion component: Category_s42_xgb.json,8.293239
+fusion component: Category_s42_meta_hybrid3.joblib,0.050181
+fusion component: Category_s42_packet_qt.joblib,0.200567
+fusion component: Category_s42_flow_qt.joblib,0.176567

@@ -1,0 +1,5 @@
+k,shap_top_prob_drop,random_prob_drop,random_sd,shap_bottom_prob_drop,shap_top_flip_rate,random_flip_rate,shap_bottom_flip_rate
+1,0.3299,0.0112,0.0007,0.0,0.3215,0.0147,0.0
+3,0.6518,0.0391,0.0027,-0.0,0.6738,0.0458,0.0
+5,0.7244,0.0719,0.0041,-0.0,0.7557,0.0824,0.0
+10,0.793,0.1787,0.0049,0.0003,0.8173,0.1945,0.0017

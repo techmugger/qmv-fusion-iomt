@@ -1,0 +1,5 @@
+policy,train_kept,train_removed,test_kept,test_removed
+A: feature+label dedup inside each partition (manuscript baseline),7155712,5119,1603701,2065
+B: feature-only dedup inside each partition (keep first),7155712,5119,1603701,2065
+C: A + drop train rows whose vector occurs in test (test untouched),7155517,5314,1603701,2065
+D: A + drop overlapping vectors from BOTH partitions,7155517,5314,1603506,2260

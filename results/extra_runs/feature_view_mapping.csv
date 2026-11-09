@@ -1,0 +1,46 @@
+feature,view
+Header_Length,packet
+Protocol Type,packet
+Duration,flow
+Rate,flow
+Srate,flow
+Drate,flow
+fin_flag_number,packet
+syn_flag_number,packet
+rst_flag_number,packet
+psh_flag_number,packet
+ack_flag_number,packet
+ece_flag_number,packet
+cwr_flag_number,packet
+ack_count,flow
+syn_count,flow
+fin_count,flow
+rst_count,flow
+HTTP,packet
+HTTPS,packet
+DNS,packet
+Telnet,packet
+SMTP,packet
+SSH,packet
+IRC,packet
+TCP,packet
+UDP,packet
+DHCP,packet
+ARP,packet
+ICMP,packet
+IGMP,packet
+IPv,packet
+LLC,packet
+Tot sum,flow
+Min,flow
+Max,flow
+AVG,flow
+Std,flow
+Tot size,flow
+IAT,flow
+Number,flow
+Magnitue,flow
+Radius,flow
+Covariance,flow
+Variance,flow
+Weight,flow

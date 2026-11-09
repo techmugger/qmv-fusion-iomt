@@ -1,0 +1,279 @@
+QMV-Fusion extra runs - compact summary
+VIEWS_PLACEHOLDER=False
+
+====================================================================================================
+benign_false_alarm_diagnostic
+                                                       model  benign_share_in_training  train_rows  benign_false_alarm_rate  benign_flagged  attack_detection_rate  attacks_missed
+            M1: 6-class model (hybrid resampling), collapsed                    0.1824      898209                  0.01907             717                0.99944             884
+                 M2: Binary model, same resampled rows as M1                    0.1824      898209                  0.02582             971                0.99954             726
+              M3: Binary model, manuscript Binary resampling                    0.4503      363822                  0.00003               1                0.99854            2291
+                             M4: Binary model, no resampling                    0.0269     6082355                  0.03085            1160                0.99925            1177
+M5: M3 at threshold 0.0427 (benign false-alarm budget of M1)                    0.4503      363822                  0.01907             717                0.99918            1279
+
+====================================================================================================
+benign_misclassification_destinations
+predicted_as  benign_records  share_of_benign
+      Benign           36890          0.98093
+    Spoofing             681          0.01811
+       Recon              33          0.00088
+        MQTT               3          0.00008
+
+====================================================================================================
+cv_summary
+    target        model  acc_mean  acc_std  bal_acc_mean  bal_acc_std  macro_f1_mean  macro_f1_std  mcc_mean  mcc_std  folds
+AttackType RandomForest   0.99782  0.00005       0.96017      0.00230        0.95346       0.00278   0.99746  0.00005      5
+AttackType      XGBoost   0.99777  0.00001       0.96371      0.00195        0.95180       0.00239   0.99740  0.00001      5
+    Binary RandomForest   0.99853  0.00007       0.99924      0.00003        0.98636       0.00060   0.97308  0.00118      5
+    Binary      XGBoost   0.99870  0.00003       0.99929      0.00002        0.98793       0.00030   0.97614  0.00058      5
+  Category RandomForest   0.99882  0.00003       0.97836      0.00087        0.97605       0.00079   0.99759  0.00007      5
+  Category      XGBoost   0.99880  0.00003       0.97697      0.00074        0.97734       0.00058   0.99754  0.00007      5
+
+====================================================================================================
+peak_memory
+  kind  rss_after_imports_mb  rss_after_load_mb  rss_after_warmup_mb  peak_rss_during_batch1_mb  extra_rss_batch1_mb  peak_rss_during_batch16384_mb  extra_rss_batch16384_mb  process_lifetime_peak_mb                   model  model_size_mb  load_increase_mb
+   xgb             193.56250          280.34375            280.34375                  280.86328              0.51953                      281.51172                  0.44141                9783.49219                 XGBoost       10.13583          86.78125
+    rf             169.16797          573.68359            574.30859                  574.46484              0.14062                      581.10938                  6.71094                9783.49219            RandomForest      201.82881         404.51562
+   cat             234.32422          244.91797            247.29297                  247.29297              0.00000                      252.81641                  5.50391                9783.49219                CatBoost        4.35678          10.59375
+   lgb             180.88672          186.76172            186.76172                  187.47266              0.71094                      187.63281                  0.00000                9783.49219                LightGBM        3.14752           5.87500
+fusion             534.09766          610.74609            621.79297                  622.10156              0.30859                      626.89062                  4.64844                9783.49219 QMV-Fusion hybrid (CPU)        8.93109          76.64844
+
+====================================================================================================
+fusion_test_summary
+target                    model  acc_mean  acc_std  bal_acc_mean  bal_acc_std  macro_f1_mean  macro_f1_std  mcc_mean  mcc_std
+Binary        Fusion2_corrected   0.99799  0.00034       0.98242      0.01035        0.97826       0.00389   0.95661  0.00795
+Binary           Fusion2_legacy   0.99803  0.00040       0.98536      0.00932        0.97880       0.00448   0.95773  0.00913
+Binary        Hybrid3_corrected   0.99841  0.00008       0.98327      0.00215        0.98263       0.00094   0.96526  0.00187
+Binary           Hybrid3_legacy   0.99848  0.00006       0.98590      0.00113        0.98353       0.00068   0.96707  0.00136
+Binary              TabNet_flow   0.99729  0.00030       0.99850      0.00016        0.97199       0.00291   0.94546  0.00552
+Binary            TabNet_packet   0.98991  0.00009       0.99195      0.00074        0.90842       0.00078   0.83026  0.00153
+Binary                      XGB   0.99852  0.00004       0.99829      0.00102        0.98434       0.00040   0.96910  0.00084
+Binary XGB_trained_on_base+meta   0.99860  0.00011       0.99923      0.00010        0.98517       0.00109   0.97076  0.00211
+
+====================================================================================================
+fusion_paired_comparisons
+target  seed                                         comparison    d_acc  d_acc_lo  d_acc_hi  d_macro_f1  d_macro_f1_lo  d_macro_f1_hi  d_bal_acc  d_bal_acc_lo  d_bal_acc_hi  A_right_B_wrong  A_wrong_B_right  mcnemar_p  mcnemar_p_holm
+Binary    42                      Hybrid3_corrected  minus  XGB -0.00012  -0.00017  -0.00007    -0.00170       -0.00228       -0.00112   -0.01431      -0.01514      -0.01347             1098              906    0.00002         0.00006
+Binary    42                      Fusion2_corrected  minus  XGB -0.00079  -0.00086  -0.00073    -0.00905       -0.00978       -0.00838   -0.02265      -0.02371      -0.02162             2073              804    0.00000         0.00000
+Binary    42                         Hybrid3_legacy  minus  XGB -0.00012  -0.00018  -0.00007    -0.00176       -0.00234       -0.00116   -0.01457      -0.01538      -0.01373             1118              918    0.00001         0.00004
+Binary    42 Hybrid3_corrected  minus  XGB_trained_on_base+meta -0.00016  -0.00022  -0.00011    -0.00215       -0.00277       -0.00155   -0.01436      -0.01524      -0.01351             1189              927    0.00000         0.00000
+Binary    42           Fusion2_corrected  minus  Fusion2_legacy -0.00002  -0.00005   0.00000    -0.00037       -0.00063       -0.00009   -0.00294      -0.00334      -0.00255              230              195    0.09910         0.19820
+Binary    42           Hybrid3_corrected  minus  Hybrid3_legacy  0.00000  -0.00000   0.00001     0.00006       -0.00003        0.00017    0.00026       0.00013       0.00041               26               34    0.36616         0.36616
+Binary    43                      Hybrid3_corrected  minus  XGB -0.00001  -0.00007   0.00004    -0.00056       -0.00116        0.00003   -0.01309      -0.01389      -0.01225             1008              987    0.65432         0.65432
+Binary    43                      Fusion2_corrected  minus  XGB -0.00064  -0.00071  -0.00058    -0.00748       -0.00822       -0.00682   -0.02083      -0.02188      -0.01991             1957              924    0.00000         0.00000
+Binary    43                         Hybrid3_legacy  minus  XGB  0.00007   0.00001   0.00012     0.00037       -0.00021        0.00093   -0.01088      -0.01163      -0.01015              841              950    0.01071         0.02142
+Binary    43 Hybrid3_corrected  minus  XGB_trained_on_base+meta -0.00024  -0.00029  -0.00019    -0.00294       -0.00356       -0.00236   -0.01523      -0.01614      -0.01439             1218              837    0.00000         0.00000
+Binary    43           Fusion2_corrected  minus  Fusion2_legacy -0.00065  -0.00071  -0.00060    -0.00755       -0.00818       -0.00693   -0.01976      -0.02077      -0.01875             1593              543    0.00000         0.00000
+Binary    43           Hybrid3_corrected  minus  Hybrid3_legacy -0.00008  -0.00010  -0.00006    -0.00093       -0.00116       -0.00070   -0.00221      -0.00258      -0.00185              207               77    0.00000         0.00000
+Binary    44                      Hybrid3_corrected  minus  XGB -0.00022  -0.00028  -0.00016    -0.00288       -0.00355       -0.00223   -0.01767      -0.01871      -0.01672             1353             1000    0.00000         0.00000
+Binary    44                      Fusion2_corrected  minus  XGB -0.00015  -0.00020  -0.00011    -0.00172       -0.00225       -0.00123   -0.00413      -0.00469      -0.00357              963              715    0.00000         0.00000
+Binary    44                         Hybrid3_legacy  minus  XGB -0.00006  -0.00012  -0.00001    -0.00104       -0.00161       -0.00050   -0.01172      -0.01256      -0.01093              901              798    0.01334         0.01334
+Binary    44 Hybrid3_corrected  minus  XGB_trained_on_base+meta -0.00018  -0.00025  -0.00012    -0.00254       -0.00328       -0.00182   -0.01830      -0.01930      -0.01732             1461             1165    0.00000         0.00000
+Binary    44           Fusion2_corrected  minus  Fusion2_legacy  0.00056   0.00051   0.00060     0.00629        0.00582        0.00678    0.01388       0.01304       0.01476              155             1048    0.00000         0.00000
+Binary    44           Hybrid3_corrected  minus  Hybrid3_legacy -0.00016  -0.00019  -0.00012    -0.00185       -0.00218       -0.00148   -0.00595      -0.00648      -0.00540              470              220    0.00000         0.00000
+
+====================================================================================================
+tuning_trials_ranked
+   model     target  trial  val_macro_f1  val_acc  val_bal_acc      fit_s                                                                                                                              config
+CatBoost AttackType      0       0.93706  0.99728      0.97009  819.07575                                                         {"depth": 8, "learning_rate": 0.15, "l2_leaf_reg": 3, "random_strength": 1}
+CatBoost AttackType      2       0.92133  0.99667      0.96851  836.94458                                                        {"depth": 8, "learning_rate": 0.2, "l2_leaf_reg": 100, "random_strength": 1}
+CatBoost AttackType      3       0.91537  0.99647      0.96800 1302.86554                                                       {"depth": 10, "learning_rate": 0.05, "l2_leaf_reg": 30, "random_strength": 5}
+CatBoost AttackType      5       0.91189  0.99630      0.96689  824.35010                                                        {"depth": 8, "learning_rate": 0.05, "l2_leaf_reg": 30, "random_strength": 5}
+CatBoost AttackType      4       0.91111  0.99625      0.96627  831.68841                                                        {"depth": 8, "learning_rate": 0.05, "l2_leaf_reg": 30, "random_strength": 1}
+CatBoost AttackType      1       0.90781  0.99587      0.96539  580.59977                                                        {"depth": 6, "learning_rate": 0.05, "l2_leaf_reg": 30, "random_strength": 1}
+CatBoost   Category      0       0.96812  0.99836      0.98125  110.77857                                                         {"depth": 8, "learning_rate": 0.15, "l2_leaf_reg": 3, "random_strength": 1}
+CatBoost   Category      5       0.96761  0.99831      0.98112  110.26723                                                          {"depth": 8, "learning_rate": 0.1, "l2_leaf_reg": 3, "random_strength": 5}
+CatBoost   Category      1       0.96301  0.99806      0.97818   39.30807                                                         {"depth": 6, "learning_rate": 0.1, "l2_leaf_reg": 10, "random_strength": 5}
+CatBoost   Category      2       0.96060  0.99786      0.97728   39.45021                                                         {"depth": 6, "learning_rate": 0.05, "l2_leaf_reg": 3, "random_strength": 1}
+CatBoost   Category      4       0.95909  0.99781      0.97674   37.90445                                                         {"depth": 6, "learning_rate": 0.1, "l2_leaf_reg": 30, "random_strength": 1}
+CatBoost   Category      3       0.95789  0.99771      0.97590   38.24299                                                        {"depth": 6, "learning_rate": 0.05, "l2_leaf_reg": 10, "random_strength": 1}
+LightGBM AttackType      9       0.95343  0.99783      0.96635   85.69026    {"num_leaves": 31, "learning_rate": 0.1, "min_child_samples": 100, "reg_lambda": 1.0, "colsample_bytree": 0.8, "subsample": 1.0}
+LightGBM AttackType     10       0.95250  0.99781      0.96625   50.92519     {"num_leaves": 63, "learning_rate": 0.1, "min_child_samples": 20, "reg_lambda": 1.0, "colsample_bytree": 0.6, "subsample": 1.0}
+LightGBM AttackType      7       0.95250  0.99781      0.96547   56.30408    {"num_leaves": 127, "learning_rate": 0.1, "min_child_samples": 20, "reg_lambda": 0.0, "colsample_bytree": 0.6, "subsample": 0.7}
+LightGBM AttackType      4       0.95213  0.99781      0.96572  210.96376    {"num_leaves": 63, "learning_rate": 0.1, "min_child_samples": 20, "reg_lambda": 50.0, "colsample_bytree": 0.6, "subsample": 1.0}
+LightGBM AttackType      3       0.95122  0.99779      0.96697  164.98550  {"num_leaves": 31, "learning_rate": 0.05, "min_child_samples": 500, "reg_lambda": 10.0, "colsample_bytree": 0.8, "subsample": 0.7}
+LightGBM AttackType      8       0.94943  0.99774      0.96853  167.41318  {"num_leaves": 63, "learning_rate": 0.05, "min_child_samples": 100, "reg_lambda": 50.0, "colsample_bytree": 1.0, "subsample": 0.7}
+LightGBM AttackType      2       0.94886  0.99774      0.96876   82.45720  {"num_leaves": 127, "learning_rate": 0.05, "min_child_samples": 500, "reg_lambda": 0.0, "colsample_bytree": 1.0, "subsample": 1.0}
+LightGBM AttackType      0       0.94855  0.99768      0.96706   30.68139     {"num_leaves": 63, "learning_rate": 0.1, "min_child_samples": 20, "reg_lambda": 0.0, "colsample_bytree": 1.0, "subsample": 1.0}
+LightGBM AttackType      6       0.94754  0.99770      0.96738  178.63303 {"num_leaves": 31, "learning_rate": 0.05, "min_child_samples": 2000, "reg_lambda": 50.0, "colsample_bytree": 0.6, "subsample": 1.0}
+LightGBM AttackType      1       0.94666  0.99767      0.96667  135.15011  {"num_leaves": 15, "learning_rate": 0.05, "min_child_samples": 500, "reg_lambda": 10.0, "colsample_bytree": 0.8, "subsample": 0.7}
+LightGBM AttackType      5       0.94582  0.99764      0.96836  160.42607 {"num_leaves": 31, "learning_rate": 0.05, "min_child_samples": 2000, "reg_lambda": 50.0, "colsample_bytree": 1.0, "subsample": 0.7}
+LightGBM   Category      3       0.97137  0.99854      0.98149   35.04848  {"num_leaves": 63, "learning_rate": 0.05, "min_child_samples": 100, "reg_lambda": 10.0, "colsample_bytree": 0.6, "subsample": 1.0}
+LightGBM   Category      8       0.97058  0.99848      0.98142   45.03202  {"num_leaves": 63, "learning_rate": 0.1, "min_child_samples": 2000, "reg_lambda": 50.0, "colsample_bytree": 0.8, "subsample": 1.0}
+LightGBM   Category      6       0.97039  0.99850      0.98138    8.10413    {"num_leaves": 127, "learning_rate": 0.1, "min_child_samples": 20, "reg_lambda": 1.0, "colsample_bytree": 1.0, "subsample": 1.0}
+LightGBM   Category      4       0.97025  0.99853      0.98088   29.54166  {"num_leaves": 31, "learning_rate": 0.05, "min_child_samples": 100, "reg_lambda": 10.0, "colsample_bytree": 0.8, "subsample": 0.7}
+LightGBM   Category      5       0.96972  0.99845      0.98065   29.34260 {"num_leaves": 127, "learning_rate": 0.05, "min_child_samples": 2000, "reg_lambda": 1.0, "colsample_bytree": 1.0, "subsample": 1.0}
+LightGBM   Category      0       0.96870  0.99842      0.98065    7.29715     {"num_leaves": 63, "learning_rate": 0.1, "min_child_samples": 20, "reg_lambda": 0.0, "colsample_bytree": 1.0, "subsample": 1.0}
+LightGBM   Category      1       0.96847  0.99846      0.97994   29.22171   {"num_leaves": 15, "learning_rate": 0.1, "min_child_samples": 100, "reg_lambda": 50.0, "colsample_bytree": 0.6, "subsample": 0.7}
+LightGBM   Category      7       0.96813  0.99843      0.97972   27.10661   {"num_leaves": 15, "learning_rate": 0.1, "min_child_samples": 500, "reg_lambda": 50.0, "colsample_bytree": 1.0, "subsample": 0.7}
+LightGBM   Category     10       0.96689  0.99835      0.97967   11.85414    {"num_leaves": 15, "learning_rate": 0.05, "min_child_samples": 20, "reg_lambda": 0.0, "colsample_bytree": 1.0, "subsample": 0.7}
+LightGBM   Category      9       0.96628  0.99831      0.97811    8.53889    {"num_leaves": 15, "learning_rate": 0.1, "min_child_samples": 500, "reg_lambda": 0.0, "colsample_bytree": 0.8, "subsample": 0.7}
+LightGBM   Category      2       0.96499  0.99830      0.97906   15.39931  {"num_leaves": 15, "learning_rate": 0.05, "min_child_samples": 2000, "reg_lambda": 0.0, "colsample_bytree": 0.6, "subsample": 1.0}
+
+====================================================================================================
+tuning_final_summary
+   model     target variant  n_seeds  val_macro_f1  test_acc_mean  test_acc_std  test_bal_acc_mean  test_macro_f1_mean  test_macro_f1_std  val_to_test_acc_gap
+CatBoost AttackType default        1       0.94251        0.97467           NaN            0.91166             0.89430                NaN              0.02282
+CatBoost AttackType   tuned        3       0.94178        0.95310       0.03265            0.89830             0.88053            0.01589              0.04438
+CatBoost   Category default        1       0.97534        0.95073           NaN            0.93011             0.92753                NaN              0.04792
+CatBoost   Category   tuned        3       0.97549        0.95052       0.00032            0.92906             0.92378            0.01016              0.04813
+LightGBM AttackType default        3       0.95079        0.91368       0.00077            0.88102             0.85289            0.00409              0.08399
+LightGBM AttackType   tuned        3       0.95500        0.91647       0.00362            0.88833             0.86927            0.00614              0.08132
+LightGBM   Category default        3       0.97597        0.99767       0.00017            0.95404             0.93466            0.00509              0.00106
+LightGBM   Category   tuned        3       0.97827        0.99818       0.00008            0.95700             0.94000            0.00399              0.00066
+
+====================================================================================================
+tuning_per_class_recall_seed42
+   model     target variant              class_name  recall      f1  support
+CatBoost AttackType   tuned            ARP_Spoofing 0.78899 0.65916     1744
+CatBoost AttackType   tuned                  Benign 0.98407 0.97879    37607
+CatBoost AttackType   tuned MQTT-DDoS-Connect_Flood 0.99995 0.99988    41916
+CatBoost AttackType   tuned MQTT-DDoS-Publish_Flood 0.00000 0.00000        0
+CatBoost AttackType   tuned  MQTT-DoS-Connect_Flood 0.99904 0.99904     3131
+CatBoost AttackType   tuned  MQTT-DoS-Publish_Flood 1.00000 1.00000     8505
+CatBoost AttackType   tuned     MQTT-Malformed_Data 0.61248 0.71049     1747
+CatBoost AttackType   tuned           Recon-OS_Scan 0.82747 0.83092     3495
+CatBoost AttackType   tuned        Recon-Ping_Sweep 0.90323 0.65243      186
+CatBoost AttackType   tuned         Recon-Port_Scan 0.96190 0.96857    20921
+CatBoost AttackType   tuned           Recon-VulScan 0.44411 0.51197     1011
+CatBoost AttackType   tuned        TCP_IP-DDoS-ICMP 0.89918 0.94660   349698
+CatBoost AttackType   tuned         TCP_IP-DDoS-SYN 0.99484 0.99718   172397
+CatBoost AttackType   tuned         TCP_IP-DDoS-TCP 0.99924 0.99785   182597
+CatBoost AttackType   tuned         TCP_IP-DDoS-UDP 0.99901 0.99886   362070
+CatBoost AttackType   tuned         TCP_IP-DoS-ICMP 0.99818 0.84754    98432
+CatBoost AttackType   tuned          TCP_IP-DoS-SYN 0.99935 0.99955    98595
+CatBoost AttackType   tuned          TCP_IP-DoS-TCP 0.99924 0.99956    82096
+CatBoost AttackType   tuned          TCP_IP-DoS-UDP 0.99964 0.99908   137553
+CatBoost AttackType default            ARP_Spoofing 0.78899 0.65916     1744
+CatBoost AttackType default                  Benign 0.98407 0.97879    37607
+CatBoost AttackType default MQTT-DDoS-Connect_Flood 0.99995 0.99988    41916
+CatBoost AttackType default MQTT-DDoS-Publish_Flood 0.00000 0.00000        0
+CatBoost AttackType default  MQTT-DoS-Connect_Flood 0.99904 0.99904     3131
+CatBoost AttackType default  MQTT-DoS-Publish_Flood 1.00000 1.00000     8505
+CatBoost AttackType default     MQTT-Malformed_Data 0.61248 0.71049     1747
+CatBoost AttackType default           Recon-OS_Scan 0.82747 0.83092     3495
+CatBoost AttackType default        Recon-Ping_Sweep 0.90323 0.65243      186
+CatBoost AttackType default         Recon-Port_Scan 0.96190 0.96857    20921
+CatBoost AttackType default           Recon-VulScan 0.44411 0.51197     1011
+CatBoost AttackType default        TCP_IP-DDoS-ICMP 0.89918 0.94660   349698
+CatBoost AttackType default         TCP_IP-DDoS-SYN 0.99484 0.99718   172397
+CatBoost AttackType default         TCP_IP-DDoS-TCP 0.99924 0.99785   182597
+CatBoost AttackType default         TCP_IP-DDoS-UDP 0.99901 0.99886   362070
+CatBoost AttackType default         TCP_IP-DoS-ICMP 0.99818 0.84754    98432
+CatBoost AttackType default          TCP_IP-DoS-SYN 0.99935 0.99955    98595
+CatBoost AttackType default          TCP_IP-DoS-TCP 0.99924 0.99956    82096
+CatBoost AttackType default          TCP_IP-DoS-UDP 0.99964 0.99908   137553
+CatBoost   Category   tuned                  Benign 0.98649 0.97847    37607
+CatBoost   Category   tuned                    DDoS 0.99945 0.96513  1066762
+CatBoost   Category   tuned                     DoS 0.81638 0.89834   416676
+CatBoost   Category   tuned                    MQTT 0.99590 0.99719    55299
+CatBoost   Category   tuned                   Recon 0.96592 0.97837    25613
+CatBoost   Category   tuned                Spoofing 0.81651 0.74770     1744
+CatBoost   Category default                  Benign 0.98649 0.97847    37607
+CatBoost   Category default                    DDoS 0.99945 0.96513  1066762
+CatBoost   Category default                     DoS 0.81638 0.89834   416676
+CatBoost   Category default                    MQTT 0.99590 0.99719    55299
+CatBoost   Category default                   Recon 0.96592 0.97837    25613
+CatBoost   Category default                Spoofing 0.81651 0.74770     1744
+LightGBM AttackType   tuned            ARP_Spoofing 0.76778 0.73592     1744
+LightGBM AttackType   tuned                  Benign 0.98894 0.98391    37607
+LightGBM AttackType   tuned MQTT-DDoS-Connect_Flood 0.99998 0.99995    41916
+LightGBM AttackType   tuned MQTT-DDoS-Publish_Flood 0.00000 0.00000        0
+LightGBM AttackType   tuned  MQTT-DoS-Connect_Flood 0.99872 0.99936     3131
+LightGBM AttackType   tuned  MQTT-DoS-Publish_Flood 1.00000 1.00000     8505
+LightGBM AttackType   tuned     MQTT-Malformed_Data 0.91700 0.94430     1747
+LightGBM AttackType   tuned           Recon-OS_Scan 0.73791 0.78484     3495
+LightGBM AttackType   tuned        Recon-Ping_Sweep 0.86559 0.78729      186
+LightGBM AttackType   tuned         Recon-Port_Scan 0.96965 0.96501    20921
+LightGBM AttackType   tuned           Recon-VulScan 0.63897 0.70409     1011
+LightGBM AttackType   tuned        TCP_IP-DDoS-ICMP 0.99973 0.99949   349698
+LightGBM AttackType   tuned         TCP_IP-DDoS-SYN 0.99868 0.99922   172397
+LightGBM AttackType   tuned         TCP_IP-DDoS-TCP 0.99922 0.99958   182597
+LightGBM AttackType   tuned         TCP_IP-DDoS-UDP 0.99904 0.99725   362070
+LightGBM AttackType   tuned         TCP_IP-DoS-ICMP 0.99892 0.60283    98432
+LightGBM AttackType   tuned          TCP_IP-DoS-SYN 0.99955 0.99926    98595
+LightGBM AttackType   tuned          TCP_IP-DoS-TCP 0.99987 0.99906    82096
+LightGBM AttackType   tuned          TCP_IP-DoS-UDP 0.04808 0.09163   137553
+LightGBM AttackType default            ARP_Spoofing 0.76204 0.68382     1744
+LightGBM AttackType default                  Benign 0.96607 0.97172    37607
+LightGBM AttackType default MQTT-DDoS-Connect_Flood 0.99998 0.99996    41916
+LightGBM AttackType default MQTT-DDoS-Publish_Flood 0.00000 0.00000        0
+LightGBM AttackType default  MQTT-DoS-Connect_Flood 0.99872 0.99936     3131
+LightGBM AttackType default  MQTT-DoS-Publish_Flood 0.99988 0.99982     8505
+LightGBM AttackType default     MQTT-Malformed_Data 0.90841 0.93711     1747
+LightGBM AttackType default           Recon-OS_Scan 0.71445 0.76607     3495
+LightGBM AttackType default        Recon-Ping_Sweep 0.88172 0.70690      186
+LightGBM AttackType default         Recon-Port_Scan 0.96530 0.94883    20921
+LightGBM AttackType default           Recon-VulScan 0.64194 0.68496     1011
+LightGBM AttackType default        TCP_IP-DDoS-ICMP 0.99973 0.99944   349698
+LightGBM AttackType default         TCP_IP-DDoS-SYN 0.99844 0.99909   172397
+LightGBM AttackType default         TCP_IP-DDoS-TCP 0.99922 0.99957   182597
+LightGBM AttackType default         TCP_IP-DDoS-UDP 0.99898 0.99925   362070
+LightGBM AttackType default         TCP_IP-DoS-ICMP 0.99893 0.59426    98432
+LightGBM AttackType default          TCP_IP-DoS-SYN 0.99949 0.99923    98595
+LightGBM AttackType default          TCP_IP-DoS-TCP 0.99985 0.99907    82096
+LightGBM AttackType default          TCP_IP-DoS-UDP 0.02480 0.04834   137553
+LightGBM   Category   tuned                  Benign 0.98059 0.97943    37607
+LightGBM   Category   tuned                    DDoS 0.99949 0.99957  1066762
+LightGBM   Category   tuned                     DoS 0.99904 0.99898   416676
+LightGBM   Category   tuned                    MQTT 0.99492 0.99657    55299
+LightGBM   Category   tuned                   Recon 0.97583 0.98108    25613
+LightGBM   Category   tuned                Spoofing 0.74713 0.65675     1744
+LightGBM   Category default                  Benign 0.98051 0.97813    37607
+LightGBM   Category default                    DDoS 0.99949 0.99921  1066762
+LightGBM   Category default                     DoS 0.99718 0.99806   416676
+LightGBM   Category default                    MQTT 0.99398 0.99598    55299
+LightGBM   Category default                   Recon 0.97415 0.97570    25613
+LightGBM   Category default                Spoofing 0.74312 0.69046     1744
+
+====================================================================================================
+tuning_best_frozen.json
+{
+  "CatBoost|AttackType": {
+    "trial": 0,
+    "config": {
+      "depth": 8,
+      "learning_rate": 0.15,
+      "l2_leaf_reg": 3,
+      "random_strength": 1
+    },
+    "val_macro_f1": 0.9370627341920563,
+    "default_val_macro_f1": 0.9370627341920563
+  },
+  "CatBoost|Category": {
+    "trial": 0,
+    "config": {
+      "depth": 8,
+      "learning_rate": 0.15,
+      "l2_leaf_reg": 3,
+      "random_strength": 1
+    },
+    "val_macro_f1": 0.9681161662840015,
+    "default_val_macro_f1": 0.9681161662840015
+  },
+  "LightGBM|AttackType": {
+    "trial": 9,
+    "config": {
+      "num_leaves": 31,
+      "learning_rate": 0.1,
+      "min_child_samples": 100,
+      "reg_lambda": 1.0,
+      "colsample_bytree": 0.8,
+      "subsample": 1.0
+    },
+    "val_macro_f1": 0.9534302157502562,
+    "default_val_macro_f1": 0.9485490899247105
+  },
+  "LightGBM|Category": {
+    "trial": 3,
+    "config": {
+      "num_leaves": 63,
+      "learning_rate": 0.05,
+      "min_child_samples": 100,
+      "reg_lambda": 10.0,
+      "colsample_bytree": 0.6,
+      "subsample": 1.0
+    },
+    "val_macro_f1": 0.9713700718867061,
+    "default_val_macro_f1": 0.9686970159449771
+  }
+}
